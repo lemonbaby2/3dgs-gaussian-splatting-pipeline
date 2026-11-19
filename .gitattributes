@@ -1,0 +1,7 @@
+# Shell / Python 必须 LF，否则在 WSL/Linux 下执行报 $'\r': command not found
+*.sh   text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+*.gitignore     text eol=lf
+*.gitattributes text eol=lf

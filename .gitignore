@@ -1,0 +1,19 @@
+# 内部工作数据（不上传）
+.workbuddy/
+
+# 产物（视频/权重体积大，按需本地生成）
+output/
+*.mp4
+*.ply
+*.zip
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+venv/
+.venv/
+
+# 系统
+.DS_Store
+Thumbs.db
