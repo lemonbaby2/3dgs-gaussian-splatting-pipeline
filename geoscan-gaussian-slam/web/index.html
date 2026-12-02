@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GeoScan GS-SLAM Studio · 三维高斯点云可视化</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <!-- 顶栏 -->
+  <header id="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <div>
+        <h1>GeoScan <span>GS-SLAM</span> Studio</h1>
+        <p>三维/四维高斯 · 激光点云融合可视化</p>
+      </div>
+    </div>
+    <div class="top-stats">
+      <div class="stat"><span class="stat-val" id="s-points">—</span><span class="stat-lbl">点云数</span></div>
+      <div class="stat"><span class="stat-val" id="s-fps">—</span><span class="stat-lbl">FPS</span></div>
+      <div class="stat"><span class="stat-val" id="s-scene">—</span><span class="stat-lbl">当前场景</span></div>
+    </div>
+    <div class="top-badge">FAST-LIVO2 + 3D/4DGS</div>
+  </header>
+
+  <div id="main">
+    <!-- 左侧控制面板 -->
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>数据源 <span class="tag">真实实验</span></h2>
+        <div class="scene-list" id="scene-list"></div>
+      </section>
+
+      <section class="panel" id="dynamic-panel" style="display:none">
+        <h2>时间轴 <span class="tag">4DGS</span></h2>
+        <div class="timeline-row">
+          <button class="icon-btn" id="play-btn" title="播放/暂停">▶</button>
+          <input type="range" id="time-slider" min="0" max="19" value="0">
+          <span class="time-label" id="time-label">0 / 19</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>显示选项</h2>
+        <label class="chk"><input type="checkbox" id="opt-trajectory" checked> 显示相机/机器人轨迹</label>
+        <label class="chk"><input type="checkbox" id="opt-grid" checked> 显示网格与坐标轴</label>
+        <label class="chk"><input type="checkbox" id="opt-scan"> 扫描仪扫描动画</label>
+        <label class="chk"><input type="checkbox" id="opt-autorotate"> 自动旋转</label>
+        <div class="control-row">
+          <label>点大小 <input type="range" id="opt-pointsize" min="1" max="8" step="0.5" value="2.5"></label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>场景说明</h2>
+        <p class="scene-desc" id="scene-desc">选择一个数据源开始查看。</p>
+        <div class="legend" id="legend"></div>
+      </section>
+    </aside>
+
+    <!-- 三维视口 -->
+    <div id="viewport">
+      <canvas id="glcanvas"></canvas>
+      <div id="loading"><div class="spinner"></div><span id="loading-text">加载点云数据…</span></div>
+      <div id="scan-overlay"></div>
+      <div class="viewport-hint">左键拖动旋转 · 滚轮缩放 · 右键平移</div>
+      <div id="axis-legend">
+        <span style="color:#e74c3c">■ X</span>
+        <span style="color:#2ecc71">■ Y</span>
+        <span style="color:#3498db">■ Z</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部状态栏 -->
+  <footer id="statusbar">
+    <span id="status-text">就绪</span>
+    <span class="sep">|</span>
+    <span>数据：3DGS Lego · 4DGS BouncingBalls · FAST-LIVO2 实扫</span>
+    <span class="push">GeoScan GS-SLAM Studio · MIT License</span>
+  </footer>
+</div>
+<script src="vendor/three.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

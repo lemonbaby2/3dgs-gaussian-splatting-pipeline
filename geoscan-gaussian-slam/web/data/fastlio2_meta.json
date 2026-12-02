@@ -1,0 +1,7 @@
+{
+  "kind": "fastlio2_cloud",
+  "title": "FAST-LIVO2 激光点云（真实扫描）",
+  "points": 87599,
+  "color_mode": "intensity",
+  "desc": "FAST-LIVO2 在室内白墙场景的实际激光扫描，按反射强度灰度着色；位姿 197 帧。"
+}

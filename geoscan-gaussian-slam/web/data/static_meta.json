@@ -1,0 +1,8 @@
+{
+  "kind": "static_3dgs",
+  "title": "3DGS · Lego（NeRF Synthetic）",
+  "points": 120000,
+  "cameras": 100,
+  "color_mode": "rgb",
+  "desc": "graphdeco-inria 官方 3DGS，30k 迭代，297,556 高斯；此处导出高斯中心点云（上限 20 万）。"
+}

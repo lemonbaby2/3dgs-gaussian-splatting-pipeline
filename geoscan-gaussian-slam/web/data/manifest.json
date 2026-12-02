@@ -1,0 +1,131 @@
+{
+  "generated_by": "export_web_data.py",
+  "scenes": [
+    {
+      "kind": "static_3dgs",
+      "title": "3DGS · Lego（NeRF Synthetic）",
+      "points": 120000,
+      "cameras": 100,
+      "color_mode": "rgb",
+      "desc": "graphdeco-inria 官方 3DGS，30k 迭代，297,556 高斯；此处导出高斯中心点云（上限 20 万）。"
+    },
+    {
+      "kind": "dynamic_4dgs",
+      "title": "4DGS · Bouncing Balls（D-NeRF）",
+      "frames": 20,
+      "points_per_frame": 20420,
+      "color_mode": "rgb",
+      "fps_hint": 6,
+      "desc": "hustvl/4DGaussians，20k 迭代，逐时间戳变形场；导出 20 个时间采样帧的高斯中心点云。",
+      "frame_files": [
+        {
+          "file": "dyn_4dgs_000.bin",
+          "points": 20420,
+          "t": 0
+        },
+        {
+          "file": "dyn_4dgs_001.bin",
+          "points": 20420,
+          "t": 1
+        },
+        {
+          "file": "dyn_4dgs_002.bin",
+          "points": 20420,
+          "t": 2
+        },
+        {
+          "file": "dyn_4dgs_003.bin",
+          "points": 20420,
+          "t": 3
+        },
+        {
+          "file": "dyn_4dgs_004.bin",
+          "points": 20420,
+          "t": 4
+        },
+        {
+          "file": "dyn_4dgs_005.bin",
+          "points": 20420,
+          "t": 5
+        },
+        {
+          "file": "dyn_4dgs_006.bin",
+          "points": 20420,
+          "t": 6
+        },
+        {
+          "file": "dyn_4dgs_007.bin",
+          "points": 20420,
+          "t": 7
+        },
+        {
+          "file": "dyn_4dgs_008.bin",
+          "points": 20420,
+          "t": 8
+        },
+        {
+          "file": "dyn_4dgs_009.bin",
+          "points": 20420,
+          "t": 9
+        },
+        {
+          "file": "dyn_4dgs_010.bin",
+          "points": 20420,
+          "t": 10
+        },
+        {
+          "file": "dyn_4dgs_011.bin",
+          "points": 20420,
+          "t": 11
+        },
+        {
+          "file": "dyn_4dgs_012.bin",
+          "points": 20420,
+          "t": 12
+        },
+        {
+          "file": "dyn_4dgs_013.bin",
+          "points": 20420,
+          "t": 13
+        },
+        {
+          "file": "dyn_4dgs_014.bin",
+          "points": 20420,
+          "t": 14
+        },
+        {
+          "file": "dyn_4dgs_015.bin",
+          "points": 20420,
+          "t": 15
+        },
+        {
+          "file": "dyn_4dgs_016.bin",
+          "points": 20420,
+          "t": 16
+        },
+        {
+          "file": "dyn_4dgs_017.bin",
+          "points": 20420,
+          "t": 17
+        },
+        {
+          "file": "dyn_4dgs_018.bin",
+          "points": 20420,
+          "t": 18
+        },
+        {
+          "file": "dyn_4dgs_019.bin",
+          "points": 20420,
+          "t": 19
+        }
+      ]
+    },
+    {
+      "kind": "fastlio2_cloud",
+      "title": "FAST-LIVO2 激光点云（真实扫描）",
+      "points": 87599,
+      "color_mode": "intensity",
+      "desc": "FAST-LIVO2 在室内白墙场景的实际激光扫描，按反射强度灰度着色；位姿 197 帧。"
+    }
+  ]
+}
