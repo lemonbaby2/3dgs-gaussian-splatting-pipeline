@@ -127,9 +127,11 @@
 
   async function loadBin(url) {
     if (binCache[url]) return binCache[url];
-    const res = await fetch(url);
+    // 加 cache-buster 避免静态服务器/浏览器缓存了旧的空响应
+    const res = await fetch(url + (url.includes('?') ? '&' : '?') + 'v=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status + ' @ ' + url);
     const buf = await res.arrayBuffer();
+    if (buf.byteLength < 8) throw new Error('空数据 @ ' + url);
     const parsed = parsePointBin(buf);
     binCache[url] = parsed;
     return parsed;
