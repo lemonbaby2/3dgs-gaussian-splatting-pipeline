@@ -14,15 +14,43 @@
 
 | 资产 | 内容 | 状态 |
 |---|---|---|
+| 🎬 **融合渲染视频** | 3DGS + 视觉点云同源融合，三幕 27s / 648 帧 | ✅ 已出片 |
 | 🌐 **Web 三维查看器** | 三场景切换、4D 时间轴、扫描动画、轨迹叠加 | ✅ 可运行 |
 | 📦 **真实点云数据** | 12 万 3DGS 点 / 20 帧 4DGS / 8.7 万激光点 | ✅ 已导出（8.9 MB） |
+| 🔗 **同源融合数据** | room 场景 COLMAP 11.2万视觉点 + 3DGS 15万稠密点（世界坐标一致） | ✅ 已导出 |
+| 🤖 **机器人算法包** | FAST-LIVO2 定位 + Nav2 导航 + 3D A* 规划 + 占据栅格转换 | ✅ 核心已实测 |
 | 📄 **融合方案** | FAST-LIVO2 位姿 + 静态 3DGS 建图 + 动态掩码 | ✅ 完整 |
-| 📚 **论文分析** | 2025–2026 7 篇论文，含可核对 arXiv 编号 | ✅ 完整 |
-| 🔧 **导出脚本** | npz/csv → 紧凑二进制，可复现 | ✅ 可运行 |
+| 📚 **论文分析** | 2025–2026 7 篇论文 + 近一年高星开源调研 | ✅ 完整 |
+| 🔧 **导出脚本** | npz/csv/COLMAP/PLY → 紧凑二进制，可复现 | ✅ 可运行 |
 
 ---
 
-## 二、网页快速启动
+## 二、融合视频（本次新增）
+
+`output/3DGS_视觉点云融合_ROOM.mp4` — H.264 / 960×540 / 24fps / 27s / 10.9MB
+
+**数据同源**：room 场景（Mip-NeRF360）的 COLMAP SfM 稀疏视觉点（112,627）+ 同场景 3DGS 稠密高斯中心（150,000 采样），两者世界坐标一致，真正可叠加配准——不是拼接两个不相干场景。
+
+三幕结构：
+1. **视觉点云 · COLMAP SfM** — 稀疏几何骨架，青色着色
+2. **稠密重建 · 3DGS** — 稠密彩色高斯（room_v2 ckpt_4000，PSNR 24.49 dB）
+3. **融合建图 · GS-SLAM Fusion** — 同源坐标叠加 + 扫描面动态巡检
+
+重新渲染：
+```bash
+# 1. 导出同源数据（WSL 中，需 numpy）
+python3 scripts/export_fusion_data.py \
+  --colmap /home/lizp/gs3d/data/room/sparse/0/points3D.bin \
+  --ply /home/lizp/gs3d/results/room_v2/ckpt_4000.ply \
+  --out "/mnt/d/workbuddy output/三维高斯/geoscan-gaussian-slam/web/data"
+
+# 2. 渲染 MP4（Windows，需 numpy/PIL/ffmpeg）
+python scripts/render_fusion_video.py --seconds 9 --fps 24
+```
+
+---
+
+## 三、网页快速启动
 
 ```bash
 cd web
@@ -87,21 +115,33 @@ python scripts/export_web_data.py \
 
 ---
 
-## 五、目录结构
+## 六、目录结构
 
 ```
 geoscan-gaussian-slam/
+├── output/
+│   ├── 3DGS_视觉点云融合_ROOM.mp4   融合视频成片
+│   └── qc_*.png                      三幕质检帧
 ├── web/                      静态网页（可直接部署）
 │   ├── index.html
 │   ├── css/style.css
 │   ├── js/app.js             查看器核心（自写轨道控制 + 二进制解析）
 │   ├── vendor/three.min.js   three.js r144，MIT
-│   └── data/                 8.9 MB 真实点云数据 + manifest
+│   └── data/                 真实点云数据 + manifest + 同源融合数据
+├── robot_nav_stack/          🤖 机器人定位建图导航规划算法包
+│   ├── config/               FAST-LIVO2 + Nav2 参数
+│   ├── launch/               一键启动文件
+│   ├── scripts/              3D A* 规划 + 占据栅格转换（已实测）
+│   ├── maps/                 从真实点云生成的 Nav2 地图
+│   └── docs/DEPLOY.md        部署步骤 + 未验证清单
 ├── scripts/
-│   └── export_web_data.py    数据导出（可复现）
+│   ├── export_web_data.py       网页数据导出
+│   ├── export_fusion_data.py    COLMAP+PLY 同源融合数据导出
+│   └── render_fusion_video.py   融合视频渲染器
 ├── docs/
 │   ├── 01_融合方案_FASTLIVO2与高斯建图.md
-│   └── 02_前沿论文分析_2026.md
+│   ├── 02_前沿论文分析_2026.md
+│   └── 03_近一年高星开源与融合渲染调研.md
 └── README.md
 ```
 

@@ -38,8 +38,14 @@ def main():
 
     root = Path(args.src)
     base = root / args.prefix
-    files = sorted(p for p in base.rglob("*") if p.is_file())
-    print(f"[i] {len(files)} files under {base}")
+    skip_parts = {"frames", "_smoke", "_smoke2", "__pycache__", ".git"}
+    files = sorted(
+        p for p in base.rglob("*")
+        if p.is_file()
+        and not any(part in skip_parts or part.startswith("_smoke") for part in p.parts)
+        and not p.name.endswith(".pyc")
+    )
+    print(f"[i] {len(files)} files under {base} (excluded frames/smoke/pycache)")
 
     # 1) 当前 main 的 HEAD commit / tree
     ref = gh_api("GET", f"repos/{args.repo}/git/ref/heads/main")

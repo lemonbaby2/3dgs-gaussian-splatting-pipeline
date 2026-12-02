@@ -52,7 +52,13 @@ def main():
 
     root = Path(args.src)
     base = root / args.prefix
-    files = sorted(p for p in base.rglob("*") if p.is_file())
+    skip_parts = {"frames", "_smoke", "_smoke2", "__pycache__", ".git"}
+    files = sorted(
+        p for p in base.rglob("*")
+        if p.is_file()
+        and not any(part in skip_parts or part.startswith("_smoke") for part in p.parts)
+        and not p.name.endswith(".pyc")
+    )
     if args.only:
         want = set(args.only)
         files = [p for p in files if p.relative_to(base).as_posix() in want]

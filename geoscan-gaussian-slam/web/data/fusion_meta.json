@@ -1,0 +1,8 @@
+{
+  "scene": "room (mipnerf360)",
+  "source_colmap": "/home/lizp/gs3d/data/room/sparse/0/points3D.bin",
+  "source_ply": "/home/lizp/gs3d/results/room_v2/ckpt_4000.ply",
+  "visual_points": 112627,
+  "dense_points": 150000,
+  "note": "同源场景: COLMAP SfM 稀疏点 + 3DGS 稠密高斯中心，坐标同一世界系，可直接叠加"
+}

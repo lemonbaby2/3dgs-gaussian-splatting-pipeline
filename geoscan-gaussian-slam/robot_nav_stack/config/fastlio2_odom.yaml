@@ -1,0 +1,46 @@
+# FAST-LIVO2 定位前端参数（宇树 Go2 + Livox Mid360 + RGB + IMU）
+# 参考: HKU-MARS/FAST-LIVO2 (GPLv2) — 本文件为集成配置模板，非上游原文件
+# 坐标系约定: world(地图系) / body(机体系) / camera / lidar
+
+common:
+  lid_topic: "/livox/lidar"
+  imu_topic: "/livox/imu"
+  img_topic: "/camera/image_raw"
+  time_sync_en: false
+  time_offset_lidar_to_imu: 0.0
+
+preprocess:
+  lidar_type: 1              # 1 = Livox
+  scan_line: 4               # Mid360
+  blind: 0.3                 # 近场盲区（米）
+  detrend: 1
+  filter_size: 0.5
+
+mapping:
+  lidar_en: true
+  camera_en: true
+  imu_en: true
+  acc_norm: 1.0
+  grav_acc_norm: 9.81
+  max_iterations: 12
+  vo_update_step: 5
+  img_downsample: 4
+  voxel_size: 0.25           # 体素地图分辨率
+  max_points_per_voxel: 20
+  init_threshold: 0.1
+  max_distance: 100.0
+
+odometry:
+  output_topic: "/Odometry"
+  path_topic: "/path"
+  map_frame: "world"
+  odom_frame: "body"
+  publish_tf: true
+  publish_path: true
+  path_downsample: 5
+
+# 性能档位（Go2 机载 Jetson Orin）：light 版可减 -33% 耗时 / -47% 内存
+performance:
+  profile: "light"           # full | light
+  num_threads: 4
+  image_feature_stride: 2
